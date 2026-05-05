@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Nadu – Land of Temples & Traditions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+Tamil:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:    #C8922A; --gold-lt: #F0C060; --gold-dk: #8B5E10;
+    --crimson: #8B1A1A; --saffron: #E8641A; --stone: #D4C4A0;
+    --cream:   #FFF8EC; --bg: #0E0804;      --text: #EDE0C4;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cormorant Garamond',serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+  .border-frame{position:fixed;inset:0;pointer-events:none;z-index:999;border:3px solid var(--gold-dk);box-shadow:inset 0 0 0 6px rgba(200,146,42,.12)}
+  .border-frame::before{content:'';position:absolute;inset:6px;border:1px solid rgba(200,146,42,.35)}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,4,2,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(200,146,42,.18);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:64px}
+  .nav-logo{font-family:'Cinzel Decorative',cursive;font-size:.95rem;color:var(--gold);letter-spacing:.1em}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);text-decoration:none;font-family:'Noto Serif Tamil',serif;transition:color .3s}
+  .nav-links a:hover{color:var(--gold)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  .hero{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,rgba(200,146,42,.18) 0%,transparent 60%),linear-gradient(175deg,#1a0a02 0%,#0e0804 50%,#0a1208 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:80px 24px 60px}
+  .hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%23C8922A' opacity='0.25'/%3E%3Ccircle cx='40' cy='40' r='10' fill='none' stroke='%23C8922A' stroke-width='0.4' opacity='0.15'/%3E%3Ccircle cx='40' cy='40' r='20' fill='none' stroke='%23C8922A' stroke-width='0.3' opacity='0.10'/%3E%3Cline x1='0' y1='40' x2='80' y2='40' stroke='%23C8922A' stroke-width='0.3' opacity='0.08'/%3E%3Cline x1='40' y1='0' x2='40' y2='80' stroke='%23C8922A' stroke-width='0.3' opacity='0.08'/%3E%3C/svg%3E")}
+  .hero-subtitle{font-family:'Noto Serif Tamil',serif;font-size:clamp(.9rem,2vw,1.2rem);color:var(--gold);letter-spacing:.4em;text-transform:uppercase;margin-bottom:16px;opacity:0;animation:fadeUp 1s .3s forwards}
+  .hero-title{font-family:'Cinzel Decorative',cursive;font-size:clamp(2.2rem,6vw,5.5rem);font-weight:900;line-height:1.08;text-align:center;background:linear-gradient(135deg,var(--gold-lt) 0%,var(--gold) 40%,var(--saffron) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;animation:fadeUp 1s .55s forwards;margin-bottom:12px}
+  .hero-tagline{font-style:italic;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--stone);letter-spacing:.08em;opacity:0;animation:fadeUp 1s .8s forwards;margin-bottom:48px;text-align:center}
+
+  .search-wrapper{position:relative;width:100%;max-width:640px;opacity:0;animation:fadeUp 1s 1.05s forwards}
+  .search-bar{width:100%;background:rgba(255,248,236,.06);border:1.5px solid var(--gold-dk);padding:16px 60px 16px 24px;font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--cream);outline:none;transition:border-color .3s,background .3s;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+  .search-bar::placeholder{color:rgba(212,196,160,.45)}
+  .search-bar:focus{border-color:var(--gold);background:rgba(255,248,236,.10)}
+  .search-icon{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--gold);pointer-events:none}
+  #suggestions{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#1a0e04;border:1px solid var(--gold-dk);display:none;z-index:50;max-height:280px;overflow-y:auto}
+  #suggestions.visible{display:block}
+  .suggestion-item{padding:12px 20px;cursor:pointer;font-size:.95rem;color:var(--stone);border-bottom:1px solid rgba(139,94,16,.2);display:flex;align-items:center;gap:12px;transition:background .2s,color .2s}
+  .suggestion-item:hover{background:rgba(200,146,42,.12);color:var(--gold-lt)}
+  .sug-cat{font-size:.7rem;color:var(--gold-dk);text-transform:uppercase;letter-spacing:.1em;margin-left:auto}
+
+  section{padding:90px 24px;position:relative}
+  .sec-label{font-family:'Noto Serif Tamil',serif;font-size:.78rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;display:block;text-align:center;margin-bottom:10px}
+  .sec-title{font-family:'Cinzel Decorative',cursive;font-size:clamp(1.5rem,4vw,2.8rem);text-align:center;color:var(--gold-lt);margin-bottom:16px;line-height:1.2}
+  .sec-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:40px}
+  .sec-divider span{height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .sec-divider span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+  .sec-divider em{font-size:1.2rem;color:var(--gold);font-style:normal}
+
+  .filter-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:40px}
+  .filter-tab{padding:8px 22px;border:1px solid rgba(200,146,42,.35);color:var(--stone);background:transparent;font-family:'Noto Serif Tamil',serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+  .filter-tab.active,.filter-tab:hover{background:rgba(200,146,42,.15);color:var(--gold-lt);border-color:var(--gold)}
+  #no-results{display:none;text-align:center;color:var(--stone);font-style:italic;padding:40px 0;font-size:1.1rem}
+
+  .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;max-width:1280px;margin:0 auto}
+  .card{position:relative;overflow:hidden;border:1px solid rgba(200,146,42,.22);cursor:pointer;transition:transform .4s,box-shadow .4s;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+  .card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(200,146,42,.18)}
+  .card:hover .card-img{transform:scale(1.08)}
+  .card-img-wrap{height:240px;overflow:hidden;position:relative;background:#180d02}
+  .card-img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
+  .card-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(14,8,4,.82) 0%,rgba(14,8,4,.15) 55%,transparent 100%)}
+  .card-badge{position:absolute;top:14px;right:14px;background:var(--crimson);color:var(--gold-lt);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;z-index:2;font-family:'Cinzel Decorative',cursive}
+  .card-body{padding:22px 22px 26px;background:rgba(255,248,236,.03)}
+  .card-title{font-family:'Cinzel Decorative',cursive;font-size:1.05rem;color:var(--gold-lt);margin-bottom:8px;line-height:1.3}
+  .card-text{font-size:.95rem;color:var(--stone);line-height:1.7;font-style:italic}
+  .card-meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border:1px solid rgba(200,146,42,.35);color:var(--gold-dk);font-family:'Noto Serif Tamil',serif}
+
+  .featured-strip{background:linear-gradient(135deg,#1a0c02 0%,#0f1a10 100%);border-top:1px solid rgba(200,146,42,.2);border-bottom:1px solid rgba(200,146,42,.2);padding:70px 24px}
+  .strip-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  @media(max-width:768px){.strip-inner{grid-template-columns:1fr}}
+  .strip-img-frame{position:relative;border:2px solid var(--gold-dk);padding:10px}
+  .strip-img-frame::before{content:'';position:absolute;inset:-6px;border:1px solid rgba(200,146,42,.25)}
+  .strip-img{width:100%;height:380px;object-fit:cover;display:block}
+  .strip-content .sec-label{text-align:left}
+  .strip-content .sec-title{text-align:left;font-size:clamp(1.4rem,3.5vw,2.4rem)}
+  .strip-content .sec-divider{justify-content:flex-start}
+  .strip-desc{font-size:1.05rem;line-height:1.85;color:var(--stone);font-style:italic;margin-bottom:24px}
+  .strip-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .fact{border-left:2px solid var(--gold-dk);padding:10px 14px;background:rgba(255,248,236,.03)}
+  .fact-num{font-family:'Cinzel Decorative',cursive;font-size:1.6rem;color:var(--gold)}
+  .fact-label{font-size:.78rem;color:var(--stone);letter-spacing:.1em;text-transform:uppercase}
+
+  .quote-block{max-width:760px;margin:0 auto 60px;border-left:3px solid var(--gold);padding:24px 32px;background:rgba(200,146,42,.05);font-size:1.1rem;font-style:italic;line-height:1.9;color:var(--stone);text-align:center}
+
+  footer{background:#080402;border-top:1px solid rgba(200,146,42,.2);padding:48px 24px;text-align:center}
+  .footer-title{font-family:'Cinzel Decorative',cursive;font-size:1.2rem;color:var(--gold);margin-bottom:10px}
+  .footer-sub{font-size:.88rem;color:var(--stone);opacity:.6;font-style:italic}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div class="border-frame"></div>
+
+<nav>
+  <div class="nav-logo">Tamil Nadu</div>
+  <ul class="nav-links">
+    <li><a href="#temples">Temples</a></li>
+    <li><a href="#farming">Farming</a></li>
+    <li><a href="#arts">Arts</a></li>
+    <li><a href="#heritage">Heritage</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-subtitle">தமிழ்நாடு — Tamiḻnāṭu</p>
+  <h1 class="hero-title">Land of Temples<br>& Traditions</h1>
+  <p class="hero-tagline">Where Ancient Stones Whisper Eternal Stories</p>
+  <div class="search-wrapper">
+    <input class="search-bar" id="searchInput" type="text" placeholder="Search temples, festivals, farming, arts…" autocomplete="off">
+    <span class="search-icon">⚱</span>
+    <div id="suggestions"></div>
+  </div>
+</section>
+
+<!-- MAIN CARDS -->
+<section id="temples">
+  <span class="sec-label">கோயில்கள் • விவசாயம் • கலை</span>
+  <h2 class="sec-title">Explore Tamil Nadu</h2>
+  <div class="sec-divider"><span></span><em>🪔</em><span></span></div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all">All</button>
+    <button class="filter-tab" data-filter="temple">Temples</button>
+    <button class="filter-tab" data-filter="farming">Farming</button>
+    <button class="filter-tab" data-filter="art">Arts & Dance</button>
+    <button class="filter-tab" data-filter="festival">Festivals</button>
+    <button class="filter-tab" data-filter="heritage">Heritage</button>
+  </div>
+  <div id="no-results">No results found. Try a different keyword.</div>
+
+  <div class="cards-grid" id="mainGrid">
+
+    <!-- TEMPLES -->
+    <div class="card reveal" data-category="temple" data-keywords="brihadeeswara big temple thanjavur chola shiva vimana">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Brihadeeswarar Temple Thanjavur"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Brihadeeswara_temple%2C_Thanjavur.jpg/800px-Brihadeeswara_temple%2C_Thanjavur.jpg">
+        <span class="card-badge">UNESCO</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Brihadeeswarar Temple</h3>
+        <p class="card-text">The crown jewel of Chola architecture at Thanjavur — its 66-metre vimana casts no shadow at noon, a marvel of ancient engineering from 1010 CE by Raja Raja Chola I.</p>
+        <div class="card-meta"><span class="tag">Thanjavur</span><span class="tag">Chola</span><span class="tag">UNESCO</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="temple" data-keywords="meenakshi amman madurai gopuram dravidian goddess 33000 sculptures">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Meenakshi Amman Temple Madurai"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Madurai_Meenakshi_Amman_Temple.jpg/800px-Madurai_Meenakshi_Amman_Temple.jpg">
+        <span class="card-badge">Wonder</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Meenakshi Amman Temple</h3>
+        <p class="card-text">Madurai's eternal heart — fourteen soaring gopurams adorned with 33,000 sculpted deities. The city itself grew around this magnificent shrine over two and a half millennia.</p>
+        <div class="card-meta"><span class="tag">Madurai</span><span class="tag">Dravidian</span><span class="tag">Goddess</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="temple" data-keywords="rameshwaram ramanathaswamy pilgrimage island jyotirlinga corridor 1212 metres">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Ramanathaswamy Temple Rameswaram"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Ramanathaswamy_Temple_Rameswaram.jpg/800px-Ramanathaswamy_Temple_Rameswaram.jpg">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Ramanathaswamy Temple</h3>
+        <p class="card-text">Set on Pamban island, this Jyotirlinga shrine features the world's longest temple corridor — 1,212 metres of exquisitely carved granite columns in perfect symmetry.</p>
+        <div class="card-meta"><span class="tag">Rameswaram</span><span class="tag">Jyotirlinga</span><span class="tag">Island</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="temple" data-keywords="chidambaram nataraja shiva dance cosmic golden roof shaivism">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Nataraja Temple Chidambaram"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Chidambaram_temple2.jpg/800px-Chidambaram_temple2.jpg">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Nataraja Temple, Chidambaram</h3>
+        <p class="card-text">Where Lord Shiva performs his cosmic dance. The golden-roofed sanctum is considered the centre of the universe in Tamil Shaivite tradition, radiating sacred energy for millennia.</p>
+        <div class="card-meta"><span class="tag">Chidambaram</span><span class="tag">Nataraja</span><span class="tag">Shaivism</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="temple" data-keywords="thiruvannamalai arunachaleswarar hill fire karthigai deepam annamalai">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Arunachaleswarar Temple Thiruvannamalai"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Arunachalesvara_Temple_Tiruvannamalai.jpg/800px-Arunachalesvara_Temple_Tiruvannamalai.jpg">
+        <span class="card-badge">Ancient</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Arunachaleswarar Temple</h3>
+        <p class="card-text">Nestled at the sacred Annamalai hill's foot, this ancient Shiva temple draws millions every Karthigai Deepam, when a colossal flame blazes atop the hill, visible for miles.</p>
+        <div class="card-meta"><span class="tag">Thiruvannamalai</span><span class="tag">Shiva</span><span class="tag">Sacred Hill</span></div>
+      </div>
+    </div>
+
+    <!-- FARMING -->
+    <div class="card reveal" data-category="farming" data-keywords="paddy rice cultivation agriculture delta cauvery green field crop">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Paddy Fields Tamil Nadu"
+          src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&q=80">
+        <span class="card-badge">Agriculture</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Paddy Cultivation — Cauvery Delta</h3>
+        <p class="card-text">The Cauvery delta, Tamil Nadu's rice bowl, nurtures vast paddy fields fed by ancient canal systems engineered by Chola kings — still flowing and feeding millions today.</p>
+        <div class="card-meta"><span class="tag">Thanjavur</span><span class="tag">Rice</span><span class="tag">Cauvery River</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="farming" data-keywords="sugarcane cotton groundnut tropical crops south india harvest">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Farming Tamil Nadu"
+          src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Sugarcane & Tropical Crops</h3>
+        <p class="card-text">Tamil Nadu cultivates sugarcane, cotton, groundnut, and turmeric across its fertile plains. The state ranks among India's top producers of diverse tropical agricultural produce.</p>
+        <div class="card-meta"><span class="tag">Trichy</span><span class="tag">Tropical</span><span class="tag">Sugarcane</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="festival" data-keywords="pongal harvest festival farmer cattle kolam rice pot solar">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Pongal Festival Tamil Nadu"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Pongal_festival.jpg/800px-Pongal_festival.jpg">
+        <span class="card-badge">Festival</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Pongal — The Harvest Celebration</h3>
+        <p class="card-text">Tamil Nadu's most beloved festival honours the sun god and the harvest. Farmers decorate cattle, boil sweet rice, and trace kolam art — four joyful days each January.</p>
+        <div class="card-meta"><span class="tag">Harvest</span><span class="tag">January</span><span class="tag">Folk Festival</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="farming" data-keywords="fishing fishermen coast seafood catamaran boat sunrise ocean">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Fishermen Tamil Nadu coast"
+          src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=800&q=80">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Coastal Fishing Communities</h3>
+        <p class="card-text">Along 1,076 km of coastline, Tamil Nadu's fishing communities practise traditions centuries old — from hand-crafted catamaran sailing to deep-sea net fishing at dawn.</p>
+        <div class="card-meta"><span class="tag">Chennai</span><span class="tag">Rameswaram</span><span class="tag">Seafood</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="farming" data-keywords="banana mango orchard fruit farm village harvest tropical western ghats">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Banana Plantation Tamil Nadu"
+          src="https://images.unsplash.com/photo-1528825871115-3581a5387919?w=800&q=80">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Banana & Mango Orchards</h3>
+        <p class="card-text">Tamil Nadu is India's top banana-producing state. Poovan, Nendran, and Red Banana varieties thrive alongside mango orchards and coconut groves in its fertile belt.</p>
+        <div class="card-meta"><span class="tag">Trichy</span><span class="tag">Fruits</span><span class="tag">Western Ghats</span></div>
+      </div>
+    </div>
+
+    <!-- ARTS -->
+    <div class="card reveal" data-category="art" data-keywords="bharatanatyam classical dance music carnatic temple devadasi mudra">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Bharatanatyam Dance"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Bharatanatyam_dance.jpg/600px-Bharatanatyam_dance.jpg">
+        <span class="card-badge">Classical</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Bharatanatyam</h3>
+        <p class="card-text">Born in Tamil Nadu's temple sanctuaries, Bharatanatyam is one of India's oldest classical dances — a devotional language of mudras, expressions, and precise rhythmic footwork.</p>
+        <div class="card-meta"><span class="tag">Classical Dance</span><span class="tag">Devadasi</span><span class="tag">Temple Art</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="art" data-keywords="kolam rangoli floor art design rice flour doorstep morning geometric">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Kolam Art Tamil Nadu"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Rangoli%2Ckolam%2Cchennai%2CTamil_Nadu382.jpg/800px-Rangoli%2Ckolam%2Cchennai%2CTamil_Nadu382.jpg">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Kolam — Sacred Floor Art</h3>
+        <p class="card-text">Every dawn, Tamil women trace intricate geometric patterns with rice flour at their doorsteps — an ancient practice blending mathematics, spirituality, and beauty in one daily act.</p>
+        <div class="card-meta"><span class="tag">Folk Art</span><span class="tag">Geometry</span><span class="tag">Daily Ritual</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="art" data-keywords="tanjore painting gold art thanjavur chola heritage 22 karat">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Tanjore Painting"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Thanjavur_painting.jpg/600px-Thanjavur_painting.jpg">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Tanjore Paintings</h3>
+        <p class="card-text">Richly layered with 22-karat gold leaf, semi-precious stones, and vivid pigments, Thanjavur paintings have adorned temples and royal halls since the height of the Chola era.</p>
+        <div class="card-meta"><span class="tag">Thanjavur</span><span class="tag">Gold Leaf</span><span class="tag">Heritage Craft</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="art" data-keywords="carnatic classical music veena mridangam concert sabha season">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Carnatic Music"
+          src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?w=800&q=80">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Carnatic Classical Music</h3>
+        <p class="card-text">Tamil Nadu is the heartland of Carnatic music. Chennai's December Music Season is the world's largest classical music festival, drawing artists and connoisseurs from across the globe.</p>
+        <div class="card-meta"><span class="tag">Chennai</span><span class="tag">Classical</span><span class="tag">Veena • Mridangam</span></div>
+      </div>
+    </div>
+
+    <!-- FESTIVALS -->
+    <div class="card reveal" data-category="festival" data-keywords="karthigai deepam lights thiruvannamalai fire oil lamp november">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Karthigai Deepam Festival Lights"
+          src="https://images.unsplash.com/photo-1605101100278-5d1deb2b6498?w=800&q=80">
+        <span class="card-badge">Festival</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Karthigai Deepam</h3>
+        <p class="card-text">The Festival of Lights unique to Tamil Nadu — homes and temples blaze with oil lamps, while a sacred beacon atop the Annamalai hill burns so brightly it glows for miles around.</p>
+        <div class="card-meta"><span class="tag">Thiruvannamalai</span><span class="tag">Lamps</span><span class="tag">November</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="festival" data-keywords="jallikattu bull taming cattle village sport mattu pongal 2000 years">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Jallikattu Tamil Nadu"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Jallikattu_sport.jpg/800px-Jallikattu_sport.jpg">
+        <span class="card-badge">Tradition</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Jallikattu — Bull Taming</h3>
+        <p class="card-text">An ancient sport practised during Mattu Pongal — brave participants attempt to tame charging bulls as thousands cheer. A 2,000-year tradition depicted in Sangam-era poetry and seals.</p>
+        <div class="card-meta"><span class="tag">Madurai</span><span class="tag">Alanganallur</span><span class="tag">Pongal</span></div>
+      </div>
+    </div>
+
+    <!-- HERITAGE -->
+    <div class="card reveal" data-category="heritage" data-keywords="mahabalipuram shore temple stone beach pallava 7th century bay of bengal">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Shore Temple Mahabalipuram"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Shore_Temple_Mahabalipuram.jpg/800px-Shore_Temple_Mahabalipuram.jpg">
+        <span class="card-badge">UNESCO</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Mahabalipuram Shore Temple</h3>
+        <p class="card-text">Carved from solid granite by Pallava artisans in the 7th century, this temple rising from the Bay of Bengal is among the oldest structural temples in all of South India.</p>
+        <div class="card-meta"><span class="tag">Pallava</span><span class="tag">UNESCO</span><span class="tag">Coastal</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="heritage" data-keywords="chettinad mansion architecture heritage food cuisine spice karaikudi burmese teak">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Chettinad Mansion"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Chettinad_Palace.jpg/800px-Chettinad_Palace.jpg">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Chettinad — Palatial Heritage</h3>
+        <p class="card-text">Hundreds of grand mansions built by Nattukotai Chettiar traders — featuring Belgian glass, Burmese teak columns, and Italian marble floors, alongside one of India's most distinctive cuisines.</p>
+        <div class="card-meta"><span class="tag">Karaikudi</span><span class="tag">Architecture</span><span class="tag">Cuisine</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" data-category="heritage" data-keywords="kanchipuram silk saree weaving golden zari thread GI tag wedding">
+      <div class="card-img-wrap">
+        <img class="card-img" loading="lazy" alt="Kanchipuram Silk Saree"
+          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Kanchipuram Silk Sarees</h3>
+        <p class="card-text">Woven with pure mulberry silk and zari gold thread, Kanchipuram sarees are a GI-tagged heritage craft passed down 400 years — worn at every Tamil wedding and temple festival.</p>
+        <div class="card-meta"><span class="tag">Kanchipuram</span><span class="tag">Silk Weaving</span><span class="tag">GI Tag</span></div>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+</section>
+
+<!-- FARMING FEATURED STRIP -->
+<div class="featured-strip" id="farming">
+  <div class="strip-inner">
+    <div class="strip-img-frame reveal">
+      <img class="strip-img" loading="lazy" alt="Tamil Nadu Agricultural Heritage"
+        src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=800&q=80">
+    </div>
+    <div class="strip-content reveal">
+      <span class="sec-label">விவசாயம்</span>
+      <h2 class="sec-title">Agricultural Heritage</h2>
+      <div class="sec-divider"><span></span><em>🌾</em><span></span></div>
+      <p class="strip-desc">Tamil Nadu's farmers have cultivated this sacred land for over 3,000 years. The ancient kudimaramath tradition and Chola-era irrigation canals still nourish golden fields today — a living testament to ancestral engineering wisdom that modern hydrology still studies and admires.</p>
+      <div class="strip-facts">
+        <div class="fact"><div class="fact-num">32</div><div class="fact-label">Districts cultivate rice</div></div>
+        <div class="fact"><div class="fact-num">4.2M</div><div class="fact-label">Hectares of farmland</div></div>
+        <div class="fact"><div class="fact-num">40+</div><div class="fact-label">Native rice varieties</div></div>
+        <div class="fact"><div class="fact-num">3000+</div><div class="fact-label">Years of cultivation</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTS SECTION -->
+<section id="arts" style="padding-bottom:0">
+  <span class="sec-label">கலை மற்றும் கலாசாரம்</span>
+  <h2 class="sec-title">Arts & Living Culture</h2>
+  <div class="sec-divider"><span></span><em>🎭</em><span></span></div>
+  <div class="quote-block reveal">"Tamil is among the world's oldest living classical languages — with a literary tradition spanning over 2,000 years, enshrined in Sangam poetry that describes love, war, and the beauty of the land with unmatched lyrical grace."</div>
+</section>
+
+<div id="heritage" style="height:1px"></div>
+
+<footer>
+  <div class="footer-title">Tamil Nadu — தமிழ்நாடு</div>
+  <p class="footer-sub" style="margin-top:6px">Explore the temples, traditions, and timeless culture of South India's spiritual heart</p>
+  <p class="footer-sub" style="margin-top:24px">🛕 &nbsp; வணக்கம் — Vanakkam &nbsp; 🛕</p>
+</footer>
+
+<script>
+const allItems=[
+  {label:'Brihadeeswarar Temple, Thanjavur',  cat:'Temple',  icon:'🛕',filter:'temple'},
+  {label:'Meenakshi Amman Temple, Madurai',   cat:'Temple',  icon:'🛕',filter:'temple'},
+  {label:'Ramanathaswamy Temple, Rameswaram', cat:'Temple',  icon:'🛕',filter:'temple'},
+  {label:'Nataraja Temple, Chidambaram',      cat:'Temple',  icon:'🛕',filter:'temple'},
+  {label:'Arunachaleswarar Temple',           cat:'Temple',  icon:'🛕',filter:'temple'},
+  {label:'Shore Temple, Mahabalipuram',       cat:'Heritage',icon:'🏛️',filter:'heritage'},
+  {label:'Chettinad Heritage Mansions',       cat:'Heritage',icon:'🏰',filter:'heritage'},
+  {label:'Kanchipuram Silk Sarees',           cat:'Heritage',icon:'🧣',filter:'heritage'},
+  {label:'Paddy Cultivation, Cauvery Delta',  cat:'Farming', icon:'🌾',filter:'farming'},
+  {label:'Sugarcane & Tropical Crops',        cat:'Farming', icon:'🌿',filter:'farming'},
+  {label:'Coastal Fishing Communities',       cat:'Farming', icon:'🐟',filter:'farming'},
+  {label:'Banana & Mango Orchards',           cat:'Farming', icon:'🍌',filter:'farming'},
+  {label:'Pongal — Harvest Festival',         cat:'Festival',icon:'🪔',filter:'festival'},
+  {label:'Karthigai Deepam Festival',         cat:'Festival',icon:'🔥',filter:'festival'},
+  {label:'Jallikattu — Bull Taming',          cat:'Festival',icon:'🐂',filter:'festival'},
+  {label:'Bharatanatyam Classical Dance',     cat:'Art',     icon:'💃',filter:'art'},
+  {label:'Kolam — Sacred Floor Art',          cat:'Art',     icon:'🌺',filter:'art'},
+  {label:'Tanjore Paintings',                 cat:'Art',     icon:'🖼️',filter:'art'},
+  {label:'Carnatic Classical Music',          cat:'Art',     icon:'🎵',filter:'art'},
+];
+const input=document.getElementById('searchInput');
+const sugBox=document.getElementById('suggestions');
+const cards=document.querySelectorAll('.card');
+const noRes=document.getElementById('no-results');
+
+input.addEventListener('input',()=>{
+  const q=input.value.trim().toLowerCase();
+  sugBox.innerHTML='';
+  if(q.length>1){
+    const m=allItems.filter(i=>i.label.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q));
+    m.slice(0,7).forEach(x=>{
+      const d=document.createElement('div');
+      d.className='suggestion-item';
+      d.innerHTML=`<span>${x.icon}</span>${x.label}<span class="sug-cat">${x.cat}</span>`;
+      d.onclick=()=>{input.value=x.label;sugBox.classList.remove('visible');filterCards(x.label.toLowerCase())};
+      sugBox.appendChild(d);
+    });
+    sugBox.classList.toggle('visible',m.length>0);
+  } else sugBox.classList.remove('visible');
+  filterCards(q);
+});
+
+function filterCards(q){
+  let n=0;
+  cards.forEach(c=>{
+    const kw=(c.dataset.keywords||'')+' '+(c.querySelector('.card-title')?.textContent||'');
+    const ok=!q||kw.toLowerCase().includes(q);
+    c.style.display=ok?'':'none';
+    if(ok)n++;
+  });
+  noRes.style.display=n===0?'block':'none';
+}
+
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrapper'))sugBox.classList.remove('visible')});
+
+document.querySelectorAll('.filter-tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    input.value='';sugBox.classList.remove('visible');
+    let n=0;
+    cards.forEach(c=>{
+      const ok=f==='all'||c.dataset.category===f;
+      c.style.display=ok?'':'none';
+      if(ok)n++;
+    });
+    noRes.style.display=n===0?'block':'none';
+  });
+});
+
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){e.target.style.transitionDelay=(i*.06)+'s';e.target.classList.add('visible');obs.unobserve(e.target)}
+  });
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
