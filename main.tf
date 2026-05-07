@@ -2,7 +2,10 @@ provider "aws" {
   region = "us-east-1"
 }
 
-# 🔹 VARIABLES
+# ============================================================
+# VARIABLES
+# ============================================================
+
 variable "ami_id" {
   description = "AMI ID passed from Jenkins"
 }
@@ -22,11 +25,10 @@ variable "security_group" {
   default = "sg-0f273efbd37dbdd56"
 }
 
-variable "vpc_id" {
-  default = "vpc-0af4d857c5b1651cf"
-}
+# ============================================================
+# COMMON TAGS
+# ============================================================
 
-# 🔹 COMMON TAGS
 locals {
   common_tags = {
     Project     = "aswin-app"
@@ -36,57 +38,12 @@ locals {
   }
 }
 
-# 🔹 LOAD BALANCER (ALB)
-resource "aws_lb" "app" {
-  name               = "aswin-alb"
-  internal           = false
-  load_balancer_type = "application"
-  security_groups    = [var.security_group]
-  subnets            = var.subnets
+# ============================================================
+# LAUNCH TEMPLATE
+# ============================================================
 
-  tags = merge(local.common_tags, {
-    Name = "aswin-alb"
-  })
-}
-
-# 🔹 TARGET GROUP
-resource "aws_lb_target_group" "app" {
-  name     = "aswin-tg-final"
-  port     = 80
-  protocol = "HTTP"
-  vpc_id   = var.vpc_id
-
-  health_check {
-    path                = "/"
-    interval            = 30
-    timeout             = 5
-    healthy_threshold   = 2
-    unhealthy_threshold = 2
-  }
-
-  tags = merge(local.common_tags, {
-    Name = "aswin-target-group"
-  })
-}
-
-# 🔹 LISTENER
-resource "aws_lb_listener" "app" {
-  load_balancer_arn = aws_lb.app.arn
-  port              = 80
-  protocol          = "HTTP"
-
-  default_action {
-    type             = "forward"
-    target_group_arn = aws_lb_target_group.app.arn
-  }
-
-  tags = merge(local.common_tags, {
-    Name = "aswin-listener"
-  })
-}
-
-# 🔹 LAUNCH TEMPLATE
 resource "aws_launch_template" "app" {
+
   name_prefix   = "aswin-template-final-"
   image_id      = var.ami_id
   instance_type = "t2.micro"
@@ -98,24 +55,31 @@ resource "aws_launch_template" "app" {
 #!/bin/bash
 yum update -y
 yum install -y nginx
-systemctl start nginx
 systemctl enable nginx
+systemctl start nginx
 EOF
   )
+
+  update_default_version = true
 
   tag_specifications {
     resource_type = "instance"
 
-    tags = merge(local.common_tags, {
-      Name = "aswin-instance"
-    })
+    tags = merge(
+      local.common_tags,
+      {
+        Name = "aswin-instance"
+      }
+    )
   }
-
-  update_default_version = true
 }
 
-# 🔹 AUTO SCALING GROUP
+# ============================================================
+# AUTO SCALING GROUP
+# ============================================================
+
 resource "aws_autoscaling_group" "app" {
+
   name = "aswin-asg-final"
 
   desired_capacity = 2
@@ -124,7 +88,10 @@ resource "aws_autoscaling_group" "app" {
 
   vpc_zone_identifier = var.subnets
 
-  target_group_arns = [aws_lb_target_group.app.arn]
+  # Existing Target Group ARN
+  target_group_arns = [
+    "arn:aws:elasticloadbalancing:us-east-1:861276123789:targetgroup/aswin-tg-final/4abb5a57673d7f90"
+  ]
 
   launch_template {
     id      = aws_launch_template.app.id
@@ -133,6 +100,10 @@ resource "aws_autoscaling_group" "app" {
 
   health_check_type         = "ELB"
   health_check_grace_period = 120
+
+  lifecycle {
+    ignore_changes = [desired_capacity]
+  }
 
   tag {
     key                 = "Name"
